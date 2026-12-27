@@ -3,33 +3,25 @@
 ## Running
 
 ```sh
-cargo test                                                # unit, integration, property and doc tests
-cargo llvm-cov                                            # the same with a coverage summary
-cargo run --locked --manifest-path scripts/check/Cargo.toml   # every gate, as CI and the factory run it
+cargo test --locked       # integration, property and doc tests
+cargo clippy --all-targets --all-features -- -D warnings
 ```
 
 ## Policy
 
-- Line coverage of the library (measured by `cargo llvm-cov`) must stay at or above 80 %; the gate
-  fails below it.
-- Integration tests in `tests/` exercise the public API only. They assert every observable effect:
-  returned values, returned errors (`assert_eq!(f(x), Err(Error::...))`) and their messages.
-- Property tests (`proptest!`) state invariants such as idempotence or round trips; the README
-  example runs as a doc test.
-- Each bug fix starts with a failing test that reproduces it.
-- Tests are deterministic: no network, no wall clock, no dependence on test order.
+- Integration tests use only the public API and assert returned values, returned errors and their codes.
+- Property tests with proptest check that `decode` never panics on arbitrary bytes and that a simple encoder's fields are decoded back.
+- The usage example in the README is compiled and run as a doc test, because `src/lib.rs` includes the README as crate documentation.
+- Tests use no network and no wall clock, and each test builds its own inputs.
 
-## Tiers
+## Tests that exist
 
-- Local tier (every gate run, coverage measured here): unit, integration, property and doc tests, plus
-  conformance on small fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Start the file under `tests/` with
-  `#![cfg(feature = "conformance")]`; `scripts/check` enables the `conformance` feature only when
-  `FABRICA_CI=1`, while clippy always compiles it. The CI `conformance` job sets `FABRICA_CI=1` and runs
-  the full suite. Tools are installed by the optional `ci/conformance-setup.sh` (bash, CI only; verify
-  every download against a pinned SHA-256), and tests skip cleanly when their tool is missing.
+- `tests/api.rs`: pcap detection of all four magic numbers and pcapng magic; unknown magic; in-order reading; snapped original length; link type mapping; truncation at every cut point of a pcap and a pcapng file; the 262144-byte limit and its configuration; short reads; I/O error propagation; error codes and messages; `if_tsresol` handling per interface; interface separation; simple packet and unknown blocks; defensive option parsing; section reset; structure errors; the pcapng size and interface-count limits.
+- `tests/decode.rs`: the known IPv4 header checksum `0xb861` is accepted and a damaged header is rejected; TCP over IPv4 and IPv6 field decoding; VLAN tags; extension header handling; fragments; checksum verification; and proptest-based round trips with a test-module encoder.
+- Doc test: the usage example in `README.md`.
+
+There are no unit tests inside `src/`.
 
 ## Layout
 
-Integration tests live in `tests/`, one file per area; private helpers may have `#[cfg(test)]` unit
-tests next to them. Fixtures and golden files go in `tests/fixtures/`.
+Integration tests live in `tests/`, one file per area. Test fixtures are byte arrays written inside the test files.

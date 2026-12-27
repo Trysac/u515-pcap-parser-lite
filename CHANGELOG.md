@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add `CaptureReader` for pcap and pcapng captures and `decode` for Ethernet, VLAN, IPv4, IPv6, TCP and UDP headers with checksum verification, without libpcap or runtime dependencies.
 - Initial project structure from the factory utility template.

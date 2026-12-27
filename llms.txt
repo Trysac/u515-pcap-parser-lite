@@ -1,16 +1,15 @@
 # pcap-parser-lite
 
-> Reads pcap and pcapng captures without libpcap and decodes Ethernet, VLAN, IPv4, IPv6, TCP and UDP headers from borrowed bytes Rust crate `trysac-pcap-parser-lite`, library `pcap_parser_lite`, MIT licensed,
-> Rust >= 1.88 (edition 2024), standard library only.
+> Reads pcap and pcapng captures without libpcap and decodes Ethernet, VLAN, IPv4, IPv6, TCP and UDP headers from borrowed bytes. Rust crate `trysac-pcap-parser-lite`, library `pcap_parser_lite`, MIT licensed, Rust >= 1.88 (edition 2024), standard library only at runtime.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
-- [Architecture](docs/ARCHITECTURE.md): shape of the crate and its public API
-- [Testing](docs/TESTING.md): how to run and extend the tests
+- [README](README.md): problem, install, usage example, public API
+- [Architecture](docs/ARCHITECTURE.md): modules and limits
+- [Testing](docs/TESTING.md): how to run and what the tests cover
+- [Security](docs/SECURITY.md): threat model
 
 ## Optional
 
 - [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [Project](docs/PROJECT.md): objective, scope
